@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real vs Fake — The Food Authenticity Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Bitter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf7f2;
+    --ink: #1a1510;
+    --deep-brown: #2d1f0e;
+    --amber: #c8860a;
+    --amber-light: #e8a820;
+    --rust: #b84a1c;
+    --sage: #5a7a4a;
+    --sage-light: #7a9a6a;
+    --muted: #7a6a58;
+    --border: #d4c8b0;
+    --red-bad: #c0392b;
+    --green-good: #27654a;
+    --card-bg: #fffdf8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Bitter', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--deep-brown);
+    color: var(--cream);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-texture {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.015) 10px,
+      rgba(255,255,255,0.015) 20px
+    );
+  }
+
+  .header-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 50px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+
+  .header-sub {
+    margin-top: 18px;
+    font-size: 1rem;
+    color: #c0b090;
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .header-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(200,134,10,0.25);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .header-count span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(200,134,10,0.5);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .filter-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    border: 1.5px solid var(--border);
+    background: transparent;
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--deep-brown);
+    border-color: var(--deep-brown);
+    color: var(--cream);
+  }
+
+  .search-wrap {
+    margin-left: auto;
+    position: relative;
+  }
+
+  #search {
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px 6px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--cream);
+    color: var(--ink);
+    width: 200px;
+    outline: none;
+    transition: border-color 0.2s, width 0.3s;
+  }
+
+  #search:focus { border-color: var(--amber); width: 240px; }
+
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* ── GRID ── */
+  .grid-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 40px 80px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    background: var(--deep-brown);
+    padding: 20px 24px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .card-emoji {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(200,134,10,0.7);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+
+  .card-body { padding: 22px 24px; }
+
+  /* signs blocks */
+  .signs-block {
+    margin-bottom: 16px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .signs-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .signs-header.bad {
+    background: #fdf0ed;
+    color: var(--red-bad);
+    border-left: 3px solid var(--red-bad);
+  }
+
+  .signs-header.good {
+    background: #edf5ef;
+    color: var(--green-good);
+    border-left: 3px solid var(--green-good);
+  }
+
+  .signs-list {
+    list-style: none;
+    padding: 10px 12px 10px 15px;
+    background: rgba(255,255,255,0.6);
+    border-left: 3px solid transparent;
+  }
+
+  .signs-block:has(.bad) .signs-list { border-color: rgba(192,57,43,0.2); }
+  .signs-block:has(.good) .signs-list { border-color: rgba(39,101,74,0.2); }
+
+  .signs-list li {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: #3a3028;
+    padding: 2px 0;
+    font-weight: 300;
+  }
+
+  .signs-list li::before {
+    content: '—';
+    margin-right: 6px;
+    opacity: 0.4;
+  }
+
+  /* test block */
+  .test-block {
+    background: linear-gradient(135deg, #fffbf0, #fff8e8);
+    border: 1px solid #e8d8a0;
+    border-radius: 3px;
+    padding: 14px 14px 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .test-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .test-label::before { content: '⬡'; font-size: 0.7rem; }
+
+  .test-text {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #4a3820;
+    font-weight: 300;
+  }
+
+  /* buy block */
+  .buy-block {
+    background: var(--deep-brown);
+    border-radius: 3px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .buy-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .buy-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--amber-light);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .buy-text {
+    font-size: 0.8rem;
+    color: #c0b090;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* accordion toggle */
+  .toggle-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 10px 24px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.15s;
+  }
+
+  .toggle-btn:hover { background: #f5f0e8; }
+
+  .toggle-arrow {
+    transition: transform 0.25s;
+    font-style: normal;
+  }
+
+  .card.open .toggle-arrow { transform: rotate(180deg); }
+
+  .card-details {
+    display: none;
+    padding: 0 24px 22px;
+  }
+
+  .card.open .card-details { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep-brown);
+    color: #907868;
+    text-align: center;
+    padding: 36px 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    border-top: 3px solid var(--amber);
+  }
+
+  footer strong { color: var(--amber-light); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--muted);
+  }
+
+  .empty-state.visible { display: block; }
+
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .header-inner { grid-template-columns: 1fr; padding: 40px 24px 36px; }
+    .header-count { display: none; }
+    .filter-inner { padding: 12px 20px; }
+    .grid-section { padding: 30px 20px 60px; }
+    .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+    #search { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-texture"></div>
+  <div class="header-inner">
+    <div>
+      <p class="header-eyebrow">The Definitive Consumer Guide</p>
+      <h1>Real vs. <em>Fake</em><br>Food</h1>
+      <p class="header-sub">How to spot adulterated, mislabeled, and counterfeit food products — and what to buy instead. 22 everyday items decoded.</p>
+    </div>
+    <div class="header-count">22<span>food items</span></div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="oils">Oils &amp; Fats</button>
+    <button class="filter-btn" data-filter="dairy">Dairy</button>
+    <button class="filter-btn" data-filter="sweeteners">Sweeteners</button>
+    <button class="filter-btn" data-filter="pantry">Pantry</button>
+    <button class="filter-btn" data-filter="produce">Produce &amp; Protein</button>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search foods…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<section class="grid-section">
+  <div class="cards-grid" id="cardsGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <h3>No results found</h3>
+    <p>Try a different search or filter.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>Real vs. Fake Food Guide</strong> &nbsp;·&nbsp; Always read the ingredient label &nbsp;·&nbsp; When in doubt, buy local &amp; organic
+</footer>
+
+<script>
+const foods = [
+  {
+    num: "01", emoji: "🍯", title: "Honey", tags: ["sweeteners", "pantry"],
+    fake: [
+      'Label says "Honey Blend," "Honey Product," or "With Glucose Syrup"',
+      'Perfectly clear liquid — no cloudiness, no crystals',
+      'Never crystallizes in the fridge',
+      'Very cheap price'
+    ],
+    real: [
+      'Label says "Raw," "Unfiltered," or "Pure Raw Honey"',
+      'Cloudy or slightly opaque from natural pollen',
+      'Crystallizes naturally over time — this is a GOOD sign',
+      'Has a strong, distinct floral smell'
+    ],
+    test: 'Drop a teaspoon into a glass of cold water. Real honey sinks to the bottom as a solid blob and stays intact. Fake honey immediately dissolves and clouds the water.',
+    buy: 'Raw unfiltered local honey from farmers markets or trusted health stores. Look for "single origin" on the label.'
+  },
+  {
+    num: "02", emoji: "🫒", title: "Olive Oil", tags: ["oils"],
+    fake: [
+      'Label says "Light Olive Oil," "Pure Olive Oil," or "Blended with vegetable oils"',
+      'Very cheap — real extra virgin is never cheap',
+      'No harvest date on the label',
+      'Tastes flat with no peppery finish'
+    ],
+    real: [
+      'Label says "Extra Virgin Olive Oil" + harvest date within 18 months',
+      'Has a PDO or PGI certification seal',
+      'Slightly bitter and peppery at the back of the throat',
+      'Cloudy-green tint in some premium varieties'
+    ],
+    test: 'Put the bottle in the refrigerator for 30 minutes. Real EVOO becomes thick, cloudy, or partially solidified. Fake or blended oil stays perfectly clear and liquid.',
+    buy: 'PDO-certified oils from Italy, Greece, or Spain. Check the harvest date — it should be within the last 18 months.'
+  },
+  {
+    num: "03", emoji: "🧀", title: "Parmesan Cheese", tags: ["dairy"],
+    fake: [
+      'Label says "Parmesan-style," "Grana Padano," or "Parmesan blend"',
+      'Ingredients include cellulose (wood pulp), vegetable oils, or artificial flavoring',
+      'Pre-grated in a green shaker tube',
+      'Very cheap per ounce'
+    ],
+    real: [
+      'Label says "Parmigiano-Reggiano" — the only legally protected name',
+      'Has a DOP stamp on the rind',
+      'Ingredients: milk, salt, rennet — nothing else',
+      'Sold in a block or freshly grated — never in a green tube'
+    ],
+    test: 'Check the rind of the block — real Parmigiano-Reggiano has the name dotted into the rind in a repeating pattern. No rind marking = not the real thing.',
+    buy: 'Buy a wedge from the deli counter. Ask specifically for "Parmigiano-Reggiano DOP." Grate it yourself.'
+  },
+  {
+    num: "04", emoji: "🍋", title: "Lemon Juice (Bottled)", tags: ["pantry", "produce"],
+    fake: [
+      'Ingredients include water, lemon juice concentrate, sodium benzoate, or sulfites',
+      'Label says "Lemon Juice Drink" or "Lemon Flavored"',
+      'Perfectly shelf-stable for months after opening',
+      'Tastes flat and chemical'
+    ],
+    real: [
+      'Ingredients: 100% lemon juice — nothing else',
+      'Refrigerated section — short shelf life after opening',
+      'Natural sediment and variation in color',
+      'Tastes bright, complex, and slightly bitter like a real lemon'
+    ],
+    test: 'Smell it. Real lemon juice smells exactly like cutting a fresh lemon. Fake smells chemical or artificial. Real lemon juice also turns litmus paper red from genuine acidity.',
+    buy: 'Squeeze fresh lemons. If bottled, the only ingredient must be 100% lemon juice — no added water, concentrate, or preservatives.'
+  },
+  {
+    num: "05", emoji: "🐟", title: "Salmon", tags: ["produce"],
+    fake: [
+      '"Atlantic Salmon" without specifying wild-caught',
+      'Bright uniform orange-pink with no color variation',
+      'Label includes "color added" or "astaxanthin (for color)"',
+      'Very cheap price per pound'
+    ],
+    real: [
+      'Label says "Wild-caught Pacific Salmon," "Sockeye," "Coho," or "King"',
+      'Color varies naturally — some sections lighter, some darker',
+      'White fat lines are irregular and natural-looking',
+      'Clean ocean smell — not fishy'
+    ],
+    test: 'Press the flesh lightly. Wild salmon springs back and is firm. Farm-raised is softer, almost mushy, and leaves an indent. Wild salmon fades slightly in color when cooked; artificially colored salmon often stays unnaturally vivid.',
+    buy: '"Alaskan Wild-Caught Sockeye Salmon." Check that the label does NOT say "color added."'
+  },
+  {
+    num: "06", emoji: "🫐", title: "Balsamic Vinegar", tags: ["pantry"],
+    fake: [
+      'Label says "Balsamic-style glaze," "Balsamic condiment," or "Balsamic of Modena" without DOP',
+      'Ingredients include caramel color, thickeners, or artificial flavoring',
+      'Very cheap — under $5 for a large bottle',
+      'Watery consistency'
+    ],
+    real: [
+      'Label says "Aceto Balsamico Tradizionale di Modena DOP"',
+      'Ingredients: grape must only — nothing else',
+      'Very thick — coats a spoon in a slow ribbon',
+      'Aged minimum 12 years (25+ years for extra vecchio)'
+    ],
+    test: 'Tilt the bottle. Real balsamic moves very slowly like syrup and coats the inside of the bottle. Fake runs quickly and leaves almost no coating.',
+    buy: 'Look for the DOP gold or silver cap seal. Budget option: "Balsamic Vinegar of Modena IGP" — it is regulated and a good middle choice.'
+  },
+  {
+    num: "07", emoji: "🫚", title: "Coconut Oil", tags: ["oils"],
+    fake: [
+      'Label says "Refined Coconut Oil" or "RBD Coconut Oil" (Refined Bleached Deodorized)',
+      'Has NO coconut smell at all',
+      'Ingredients may include hydrogenated oils',
+      'Very cheap'
+    ],
+    real: [
+      'Label says "Virgin" or "Extra Virgin Unrefined Coconut Oil"',
+      'Smells strongly of fresh coconut',
+      'Solidifies below 76°F / 24°C — liquid when warm',
+      'Slight off-white or cream tint when solid'
+    ],
+    test: 'Put some in your palm. Real unrefined coconut oil melts almost instantly from body heat. Smell your palm — it should smell like fresh coconut. Refined has almost no smell.',
+    buy: '"Virgin Unrefined Coconut Oil" — the word VIRGIN is key. Cold-pressed is even better.'
+  },
+  {
+    num: "08", emoji: "🥛", title: "Cow's Milk", tags: ["dairy"],
+    fake: [
+      'Label says "Ultra-Filtered Milk," "Extended Shelf Life Milk," or "UHT Milk"',
+      'Can sit on a shelf for months without refrigeration',
+      'Very uniform and flat taste',
+      'Comes in a carton that does not need refrigeration'
+    ],
+    real: [
+      'Label says "Pasteurized" — NOT "Ultra-Pasteurized"',
+      'Refrigerated from the start — short shelf life',
+      '"Grass-fed" or "Organic" on the label',
+      'Cream separates naturally if non-homogenized'
+    ],
+    test: 'Check the expiration date. Real standard pasteurized milk expires in 2–3 weeks. Ultra-pasteurized or UHT can expire in 2–6 months. The longer the shelf life, the more processed it is.',
+    buy: '"Organic Grass-Fed Pasteurized Whole Milk" in the refrigerated section. Avoid "ultra-pasteurized" on the label.'
+  },
+  {
+    num: "09", emoji: "🫙", title: "Maple Syrup", tags: ["sweeteners", "pantry"],
+    fake: [
+      'Label says "Maple-flavored syrup," "Pancake syrup," or "Table syrup"',
+      'Ingredients: high fructose corn syrup, artificial maple flavor, caramel color',
+      'Famous cheap brands are NOT real maple syrup',
+      'Very cheap — real maple syrup is expensive'
+    ],
+    real: [
+      'Label says "Pure Maple Syrup" — Grade A or Grade B',
+      'Single ingredient: maple syrup — nothing else',
+      'Complex woody caramel flavor — not just sweet',
+      'Comes from Canada or New England USA'
+    ],
+    test: 'Check the ingredient list. Anything other than "maple syrup" as the single ingredient means it is fake. Real maple syrup is thin and pours fast. Fake is thick and slow like corn syrup.',
+    buy: '"100% Pure Maple Syrup" — Grade A Dark Robust for the strongest flavor. Costco and Trader Joe\'s carry good options.'
+  },
+  {
+    num: "10", emoji: "🥚", title: "Eggs", tags: ["dairy", "produce"],
+    fake: [
+      '"All natural," "Farm fresh," or "Country eggs" — these mean nothing legally',
+      '"Cage-free" still means birds live indoors in crowded conditions',
+      'Pale yellow yolks',
+      'Very thin shells that crack easily'
+    ],
+    real: [
+      'Label says "Pasture-raised" — the only meaningful label',
+      'Deep orange-yellow yolks — the deeper the color, the better the diet',
+      'Thick shells',
+      '"Certified Humane Pasture Raised" is the gold standard'
+    ],
+    test: 'Crack the egg in a bowl. Pasture-raised eggs have a thick, domed, deep-orange yolk that stands up tall. Commercial eggs have a flat, pale yellow yolk that spreads immediately.',
+    buy: '"Certified Humane Pasture Raised" eggs. Brands like Vital Farms are well-known. Farmers markets are the best source.'
+  },
+  {
+    num: "11", emoji: "🌿", title: "Turmeric Powder", tags: ["pantry"],
+    fake: [
+      'Very cheap price',
+      'Unnaturally vivid orange or yellow — almost fluorescent',
+      'No earthy or bitter smell',
+      'May contain lead chromate, metanil yellow dye, or chalk powder'
+    ],
+    real: [
+      'Deep warm golden-orange — not neon',
+      'Strong earthy, slightly bitter, peppery smell',
+      'From a reputable organic brand with testing certification',
+      'Label includes country of origin'
+    ],
+    test: 'Add a small amount to water. Real turmeric turns the water golden but the powder stays slightly chunky. Add a few drops of vinegar — adulterated turmeric with metanil yellow turns bright pink-magenta. Real does not.',
+    buy: 'USDA Organic Certified turmeric from brands that do third-party heavy metal testing. Check for "curcumin content" on the label.'
+  },
+  {
+    num: "12", emoji: "🫙", title: "Peanut Butter", tags: ["pantry"],
+    fake: [
+      'Ingredients include partially hydrogenated oils, high fructose corn syrup, sugar, or palm oil',
+      'Perfectly smooth and never separates',
+      'Unnaturally sweet',
+      'Major commercial brands are usually this'
+    ],
+    real: [
+      'Ingredients: peanuts and salt — that is it',
+      'Oil separates and sits on top — you stir it',
+      'Strong natural peanut smell and slightly bitter finish',
+      'Label says "Natural" or "Organic" AND ingredient list confirms only peanuts'
+    ],
+    test: 'Look at the ingredient list. If "sugar" or any oil appears near the top — it is processed. Real peanut butter\'s only ingredient is peanuts (and maybe salt).',
+    buy: 'Any brand where the ONLY ingredients are peanuts and salt. Kirkland Organic, Adam\'s Natural, or freshly ground from health food stores.'
+  },
+  {
+    num: "13", emoji: "🧂", title: "Himalayan Salt", tags: ["pantry"],
+    fake: [
+      'Label says "Himalayan-style pink salt" or "Pink Salt Blend"',
+      'Very cheap for a large quantity',
+      'Perfectly uniform color — too consistent',
+      'No country of origin listed'
+    ],
+    real: [
+      'Label says "Himalayan Pink Salt" with country of origin: Pakistan',
+      'Slight color variation between crystals — not perfectly uniform',
+      'Heavier and more mineral in taste than regular table salt',
+      'Some crystals white, some pale pink, some darker — natural variation'
+    ],
+    test: 'Real Himalayan salt has slight taste variations between crystals — mineral and complex. Table salt or fake pink salt tastes uniformly sharp and flat. Rely on the label and country of origin.',
+    buy: '"Himalayan Pink Salt — Product of Pakistan." Coarse grain for cooking, fine grain for direct use.'
+  },
+  {
+    num: "14", emoji: "🍵", title: "Green Tea", tags: ["pantry"],
+    fake: [
+      'Label says "Green Tea Flavored" or "Green Tea Drink"',
+      'Ingredients include artificial green tea flavoring, sugar, or preservatives',
+      'Comes in a sweet bottled drink — almost never real green tea',
+      'Bright vivid neon-green color'
+    ],
+    real: [
+      'Loose leaf or tea bags containing only green tea leaves',
+      'Slightly grassy, vegetal, slightly bitter smell',
+      'Color when brewed: pale golden-green — NOT vivid neon',
+      'Single origin with a specific region listed (Matcha from Uji, Japan)'
+    ],
+    test: 'Brew a cup and let it cool. Real green tea turns slightly bitter the longer it steeps and has a complex grassy aftertaste. Fake has no bitterness and tastes uniformly sweet.',
+    buy: 'Whole-leaf Japanese Sencha or ceremonial-grade Matcha. For matcha — bright vivid green powder from Japan. Dull olive-green matcha is low quality.'
+  },
+  {
+    num: "15", emoji: "🥑", title: "Avocado Oil", tags: ["oils"],
+    fake: [
+      'Very cheap price',
+      'Pale yellow color instead of green',
+      'No avocado smell',
+      'Many products are actually soybean or canola oil with added chlorophyll'
+    ],
+    real: [
+      'Label says "Cold-pressed Extra Virgin Avocado Oil"',
+      'Color: pale green to golden-green — natural variation',
+      'Mild buttery avocado aroma when fresh',
+      'Slightly higher price — real cold-pressed is expensive to produce'
+    ],
+    test: 'Refrigerate overnight. Real cold-pressed avocado oil may develop a slightly thicker or cloudy consistency. Refined or fake stays perfectly clear and liquid. Smell it fresh — real has a faint green buttery avocado note.',
+    buy: '"Extra Virgin Cold-Pressed Avocado Oil" from Chosen Foods or Primal Kitchen — both have been independently verified.'
+  },
+  {
+    num: "16", emoji: "🫙", title: "Apple Cider Vinegar", tags: ["pantry"],
+    fake: [
+      'Perfectly clear golden liquid with no cloudiness',
+      'Label says "Distilled Apple Cider Vinegar" or "Filtered"',
+      'No sediment, no "mother"',
+      'Very cheap'
+    ],
+    real: [
+      'Murky and cloudy with visible floating strands — this is the "mother"',
+      'Label says "Raw, Unfiltered, Unpasteurized — with the Mother"',
+      'Complex sharp fermented apple smell — not just plain sour',
+      'Bragg\'s is the most well-known trusted brand'
+    ],
+    test: 'Shake the bottle. Real ACV with the mother disperses into murky cloudy liquid throughout. Fake clear ACV stays perfectly clear when shaken — nothing to disperse.',
+    buy: '"Raw Unfiltered Apple Cider Vinegar with the Mother." Bragg\'s Organic is the most widely available and verified option.'
+  },
+  {
+    num: "17", emoji: "🐄", title: "Butter", tags: ["dairy", "oils"],
+    fake: [
+      'Label says "Butter blend," "Buttery spread," or "Light butter"',
+      'Ingredients include vegetable oils, artificial butter flavor, or colorings',
+      'Stays perfectly spreadable straight from the refrigerator',
+      'No cream smell'
+    ],
+    real: [
+      'Ingredients: cream (and sometimes salt) — nothing else',
+      'Hard and difficult to spread straight from the fridge',
+      'Rich cream smell and flavor',
+      '"Grass-fed butter" — deeper yellow color, richer flavor, higher omega-3'
+    ],
+    test: 'Check the ingredient list. Anything other than cream and salt means it is a butter product, not butter. Grass-fed butter is visibly more yellow — the deeper the yellow, the better the pasture diet.',
+    buy: '"Grass-fed unsalted butter." Kerrygold (Ireland), Anchor (New Zealand), or any local grass-fed dairy butter.'
+  },
+  {
+    num: "18", emoji: "🥣", title: "Oats / Oatmeal", tags: ["pantry"],
+    fake: [
+      'Instant oat packets with sugar, artificial maple flavor, caramel color, or guar gum',
+      '"Flavored oatmeal" — essentially candy oatmeal',
+      'Glyphosate (herbicide) residue found in many conventional oat brands',
+      'More than one ingredient on the label'
+    ],
+    real: [
+      'Ingredients: rolled oats or steel-cut oats — nothing else',
+      'Label says "Certified Organic" — important for oats due to pesticide residue',
+      '"Gluten-free certified" if you are sensitive',
+      'One single ingredient: oats'
+    ],
+    test: 'Read the ingredient list. Real oats have one ingredient: oats. The moment you see sugar, flavoring, or more than one ingredient — it is a processed oat product.',
+    buy: '"Certified Organic Rolled Oats" or "Certified Organic Steel-Cut Oats." Bob\'s Red Mill Organic, Thrive Market Organic.'
+  },
+  {
+    num: "19", emoji: "🍫", title: "Dark Chocolate", tags: ["pantry", "sweeteners"],
+    fake: [
+      'Label says "Dark chocolate flavored," "Chocolatey," or "Made with cocoa"',
+      'Ingredients list vegetable fat (palm oil) BEFORE cocoa butter',
+      'Contains artificial vanilla flavor (vanillin), soy lecithin, high sugar',
+      'Very cheap large bars'
+    ],
+    real: [
+      'First ingredient: cacao / cocoa mass / dark chocolate (70%+ cocoa content)',
+      'Ingredients: cacao, cocoa butter, sugar, vanilla — that is it',
+      'Slightly bitter finish — not just sweet',
+      'Single origin bars list the country or region of cacao'
+    ],
+    test: 'Snap the bar. Real high-quality dark chocolate snaps cleanly with a sharp sound and does not bend. It melts cleanly in your hand from body heat. Fake or compound chocolate bends before snapping and may feel waxy.',
+    buy: '70%+ cocoa content. Single-origin bars. Lindt 70%+ is widely available. Premium: Alter Eco, Endangered Species, Equal Exchange.'
+  },
+  {
+    num: "20", emoji: "🧃", title: "Fruit Juice", tags: ["produce", "pantry"],
+    fake: [
+      'Label says "Juice drink," "Fruit cocktail," or "Fruit beverage"',
+      'Ingredients: water, high fructose corn syrup, fruit juice (2%), artificial color',
+      '"Contains 10% real juice" — the other 90% is sugar water',
+      'Unnaturally vivid color'
+    ],
+    real: [
+      'Label says "100% Juice" — no sugar added',
+      'Single ingredient: the juice itself',
+      '"Not from concentrate" — ideally',
+      'Refrigerated — shorter shelf life'
+    ],
+    test: 'Read the juice percentage on the label. Anything under 100% is not real juice. If water is listed first in ingredients, it is a juice drink, not juice. Real juice has no added water.',
+    buy: '"100% juice, not from concentrate, no sugar added." Refrigerated section only. Better yet — juice fresh fruit at home.'
+  },
+  {
+    num: "21", emoji: "🌾", title: "Whole Grain Bread", tags: ["pantry"],
+    fake: [
+      '"Wheat bread," "Made with whole grain," "Multi-grain" — these do NOT mean whole grain',
+      'First ingredient: enriched bleached flour or white flour',
+      'Soft, perfectly uniform texture that never goes stale',
+      'Contains caramel color (to look brown), molasses, HFCS, multiple preservatives'
+    ],
+    real: [
+      'FIRST ingredient: whole wheat flour or whole grain flour',
+      'Label says "100% Whole Wheat" or "100% Whole Grain" — the word "100%" is critical',
+      'Goes stale within 3–5 days without preservatives',
+      'Heavier loaf — denser texture'
+    ],
+    test: 'Read the first ingredient. If it says "enriched flour" or "bleached flour" first — it is white bread with coloring. "Whole wheat flour" must be the FIRST listed ingredient.',
+    buy: '"100% Whole Wheat Bread." Dave\'s Killer Bread, Ezekiel Bread, or local bakery sourdough made with whole grain.'
+  },
+  {
+    num: "22", emoji: "🧁", title: "Vanilla Extract", tags: ["pantry", "sweeteners"],
+    fake: [
+      'Label says "Imitation Vanilla" or "Vanilla Flavor"',
+      'Main ingredient: vanillin (synthetic, often derived from wood pulp)',
+      'Very cheap — under $3 for a large bottle',
+      'Flat, one-dimensional sweet smell'
+    ],
+    real: [
+      'Label says "Pure Vanilla Extract"',
+      'Ingredients: vanilla bean extractives in water and alcohol',
+      'Complex, warm, floral, woody smell — not just one note',
+      'More expensive — a small bottle is worth it'
+    ],
+    test: 'Hold the bottle up to light. Real vanilla extract is dark brown, almost opaque. Imitation is lighter and more uniform. Smell it — real vanilla has warmth and complexity. Imitation smells sharp and synthetic.',
+    buy: '"Pure Vanilla Extract" with vanilla bean extractives listed. Nielsen-Massey, Rodelle, or Trader Joe\'s Pure Vanilla Extract.'
+  }
+];
+
+function buildCard(food, index) {
+  const delay = (index % 9) * 0.06;
+  return `
+    <div class="card" data-tags="${food.tags.join(',')}" data-title="${food.title.toLowerCase()}" style="animation-delay:${delay}s">
+      <div class="card-header">
+        <span class="card-emoji">${food.emoji}</span>
+        <div>
+          <div class="card-num">No. ${food.num}</div>
+          <div class="card-title">${food.title}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="signs-block">
+          <div class="signs-header bad">❌ &nbsp;Fake Signs</div>
+          <ul class="signs-list">
+            ${food.fake.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="signs-block">
+          <div class="signs-header good">✅ &nbsp;Real Signs</div>
+          <ul class="signs-list">
+            ${food.real.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleCard(this)">
+        <span>🧪 Home Test + What to Buy</span>
+        <em class="toggle-arrow">▾</em>
+      </button>
+      <div class="card-details">
+        <div class="test-block">
+          <div class="test-label">The Home Test</div>
+          <p class="test-text">${food.test}</p>
+        </div>
+        <div class="buy-block">
+          <span class="buy-icon">🛒</span>
+          <div>
+            <div class="buy-label">What to Buy</div>
+            <p class="buy-text">${food.buy}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCards(list) {
+  const grid = document.getElementById('cardsGrid');
+  const empty = document.getElementById('emptyState');
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('visible');
+  } else {
+    empty.classList.remove('visible');
+    grid.innerHTML = list.map((f, i) => buildCard(f, i)).join('');
+  }
+}
+
+renderCards(foods);
+
+function toggleCard(btn) {
+  const card = btn.closest('.card');
+  card.classList.toggle('open');
+  btn.querySelector('span').textContent = card.classList.contains('open')
+    ? '🧪 Hide Test + What to Buy'
+    : '🧪 Home Test + What to Buy';
+}
+
+// Filter + search
+let activeFilter = 'all';
+let searchVal = '';
+
+function applyFilters() {
+  const filtered = foods.filter(f => {
+    const matchTag = activeFilter === 'all' || f.tags.includes(activeFilter);
+    const matchSearch = f.title.toLowerCase().includes(searchVal);
+    return matchTag && matchSearch;
+  });
+  renderCards(filtered);
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  searchVal = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+</script>
+</body>
+</html>
